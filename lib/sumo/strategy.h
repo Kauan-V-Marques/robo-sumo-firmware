@@ -28,9 +28,9 @@ struct Config {
   uint32_t countdownMs = 5000;
   uint32_t reverseMs = 180;
   uint32_t turnMs = 130;
-  uint32_t spinMs = 450;      // search: spin at least this long...
+  uint32_t spinMs = 450;       // search: spin at least this long...
   uint32_t spinRangeMs = 420;  // ...plus a pseudo-random time below this...
-  uint32_t advanceMs = 800;   // ...then move ahead to change position
+  uint32_t advanceMs = 800;    // ...then move ahead to change position
   int16_t attackSpeed = 255;
   int16_t steerSpeed = 110;  // inner wheel while curving into the opponent
   int16_t searchSpeed = 150;

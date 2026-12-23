@@ -35,12 +35,15 @@ void drive(uint8_t pwm, uint8_t in1, uint8_t in2, int16_t speed) {
 }  // namespace
 
 void setup() {
-  for (uint8_t pin : {PIN_PWM_L, PIN_IN1_L, PIN_IN2_L, PIN_PWM_R, PIN_IN1_R, PIN_IN2_R}) {
+  // Named arrays: the Uno toolchain has no std::initializer_list for a braced range.
+  const uint8_t outputs[] = {PIN_PWM_L, PIN_IN1_L, PIN_IN2_L, PIN_PWM_R, PIN_IN1_R, PIN_IN2_R};
+  for (uint8_t pin : outputs) {
     pinMode(pin, OUTPUT);
     digitalWrite(pin, LOW);
   }
   pinMode(PIN_START, INPUT);  // needs an external pull-down, so a loose wire means "stop"
-  for (uint8_t pin : {PIN_ENEMY_L, PIN_ENEMY_C, PIN_ENEMY_R}) pinMode(pin, INPUT_PULLUP);
+  const uint8_t enemies[] = {PIN_ENEMY_L, PIN_ENEMY_C, PIN_ENEMY_R};
+  for (uint8_t pin : enemies) pinMode(pin, INPUT_PULLUP);
 }
 
 void loop() {
